@@ -1,0 +1,30 @@
+---
+name: payment-refund-workflow
+---
+
+$event = "evt-4410"
+$order = "ORD-7231"
+$amount = 49.90
+$customer = "mia@example.com"
+
+$refund = CALL refund_issue WITH
+  key: "#{$event}:refund"
+  order: $order
+  amount: $amount
+
+$ledger = CALL ledger_append WITH
+  key: "#{$event}:ledger"
+  order: $order
+  entry: "refund"
+  amount: $amount
+
+$email = CALL email_send WITH
+  key: "#{$event}:email"
+  to: $customer
+  template: "refund-confirmation"
+  order: $order
+
+CALL webhook_ack WITH
+  event: $event
+
+RETURN one line per activity with its result: applied or duplicate

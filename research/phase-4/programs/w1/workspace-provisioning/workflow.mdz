@@ -1,0 +1,30 @@
+---
+name: workspace-provisioning-workflow
+---
+
+$event = "evt-8112"
+$account = "acct-2209"
+$plan = "team"
+$seats = 5
+$owner = "sam@example.com"
+
+$workspace = CALL workspace_create WITH
+  key: "#{$event}:workspace"
+  account: $account
+  plan: $plan
+
+$license = CALL license_grant WITH
+  key: "#{$event}:license"
+  account: $account
+  seats: $seats
+
+$email = CALL email_send WITH
+  key: "#{$event}:email"
+  to: $owner
+  template: "welcome"
+  account: $account
+
+CALL webhook_ack WITH
+  event: $event
+
+RETURN one line per activity with its result: applied or duplicate

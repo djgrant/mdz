@@ -1,0 +1,43 @@
+---
+name: order-fulfilment-saga
+---
+
+$order = "ORDER-3117"
+$steps = [(inventory_reserve, inventory_release), (payment_capture, payment_refund), (shipment_create, shipment_cancel), (invoice_issue, invoice_void)]
+$compensations = []
+$failed = "none"
+
+FOR $step IN $steps
+  $result = CALL $step.execute WITH
+    order: $order
+  IF $result != "ok" THEN
+    $failed = $step.execute
+    BREAK
+  END
+  Append $step.compensate to $compensations
+END
+
+IF $failed = "none" THEN
+  CALL saga_report WITH
+    order: $order
+    outcome: "committed"
+  RETURN "committed"
+END
+
+FOR $comp IN the reverse of $compensations
+  $result = CALL $comp WITH
+    order: $order
+  IF $result != "ok" THEN
+    CALL manual_queue WITH
+      order: $order
+      tool: $comp
+      reason: $result
+  END
+END
+
+CALL saga_report WITH
+  order: $order
+  outcome: "aborted"
+  failed: $failed
+
+RETURN "aborted: #{$failed}"

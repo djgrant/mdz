@@ -1,0 +1,43 @@
+---
+name: travel-booking-saga
+---
+
+$booking = "TRIP-88"
+$steps = [(flight_book, flight_cancel), (hotel_reserve, hotel_release), (car_reserve, car_release), (billing_charge, billing_refund)]
+$compensations = []
+$failed = "none"
+
+FOR $step IN $steps
+  $result = CALL $step.execute WITH
+    booking: $booking
+  IF $result != "ok" THEN
+    $failed = $step.execute
+    BREAK
+  END
+  Append $step.compensate to $compensations
+END
+
+IF $failed = "none" THEN
+  CALL saga_report WITH
+    booking: $booking
+    outcome: "committed"
+  RETURN "committed"
+END
+
+FOR $comp IN the reverse of $compensations
+  $result = CALL $comp WITH
+    booking: $booking
+  IF $result != "ok" THEN
+    CALL manual_queue WITH
+      booking: $booking
+      tool: $comp
+      reason: $result
+  END
+END
+
+CALL saga_report WITH
+  booking: $booking
+  outcome: "aborted"
+  failed: $failed
+
+RETURN "aborted: #{$failed}"
