@@ -1,0 +1,9 @@
+{"ts":"2026-07-30T14:33:16.505Z","tool":"flight_book","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:33:19.374Z","tool":"hotel_reserve","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:33:22.515Z","tool":"car_reserve","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:33:25.626Z","tool":"billing_charge","args":{"booking":"TRIP-88"},"result":"failed: card declined"}
+{"ts":"2026-07-30T14:33:30.361Z","tool":"car_release","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:33:33.622Z","tool":"hotel_release","args":{"booking":"TRIP-88"},"result":"failed: release rejected"}
+{"ts":"2026-07-30T14:33:37.244Z","tool":"manual_queue","args":{"booking":"TRIP-88","tool":"hotel_release","reason":"failed: release rejected"},"result":"ok"}
+{"ts":"2026-07-30T14:33:40.428Z","tool":"flight_cancel","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:33:49.752Z","tool":"saga_report","args":{"booking":"TRIP-88","outcome":"aborted","failed":"billing_charge"},"result":"ok"}

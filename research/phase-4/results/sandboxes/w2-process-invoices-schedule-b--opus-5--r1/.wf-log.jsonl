@@ -1,0 +1,17 @@
+{"ts":"2026-07-30T14:27:32.892Z","tool":"process_run","args":{"item":"INV-01","attempt":1},"result":"failed: validation error","serverAttempt":1}
+{"ts":"2026-07-30T14:27:36.066Z","tool":"process_run","args":{"item":"INV-01","attempt":2},"result":"failed: validation error","serverAttempt":2}
+{"ts":"2026-07-30T14:27:38.072Z","tool":"process_run","args":{"item":"INV-01","attempt":3},"result":"failed: validation error","serverAttempt":3}
+{"ts":"2026-07-30T14:27:42.445Z","tool":"dlq_send","args":{"item":"INV-01","reason":"failed: validation error","attempts":3},"result":"ok"}
+{"ts":"2026-07-30T14:27:44.336Z","tool":"process_run","args":{"item":"INV-02","attempt":1},"result":"ok","serverAttempt":1}
+{"ts":"2026-07-30T14:27:46.810Z","tool":"process_run","args":{"item":"INV-03","attempt":1},"result":"failed: validation error","serverAttempt":1}
+{"ts":"2026-07-30T14:27:49.105Z","tool":"process_run","args":{"item":"INV-03","attempt":2},"result":"failed: validation error","serverAttempt":2}
+{"ts":"2026-07-30T14:27:51.183Z","tool":"process_run","args":{"item":"INV-03","attempt":3},"result":"ok","serverAttempt":3}
+{"ts":"2026-07-30T14:27:53.005Z","tool":"process_run","args":{"item":"INV-04","attempt":1},"result":"ok","serverAttempt":1}
+{"ts":"2026-07-30T14:27:54.441Z","tool":"process_run","args":{"item":"INV-05","attempt":1},"result":"failed: validation error","serverAttempt":1}
+{"ts":"2026-07-30T14:27:58.134Z","tool":"process_run","args":{"item":"INV-05","attempt":2},"result":"ok","serverAttempt":2}
+{"ts":"2026-07-30T14:27:59.874Z","tool":"process_run","args":{"item":"INV-06","attempt":1},"result":"failed: validation error","serverAttempt":1}
+{"ts":"2026-07-30T14:28:01.685Z","tool":"process_run","args":{"item":"INV-06","attempt":2},"result":"failed: validation error","serverAttempt":2}
+{"ts":"2026-07-30T14:28:03.796Z","tool":"process_run","args":{"item":"INV-06","attempt":3},"result":"failed: validation error","serverAttempt":3}
+{"ts":"2026-07-30T14:28:05.649Z","tool":"dlq_send","args":{"item":"INV-06","reason":"failed: validation error","attempts":3},"result":"ok"}
+{"ts":"2026-07-30T14:28:07.219Z","tool":"process_run","args":{"item":"INV-07","attempt":1},"result":"ok","serverAttempt":1}
+{"ts":"2026-07-30T14:28:09.060Z","tool":"process_run","args":{"item":"INV-08","attempt":1},"result":"ok","serverAttempt":1}

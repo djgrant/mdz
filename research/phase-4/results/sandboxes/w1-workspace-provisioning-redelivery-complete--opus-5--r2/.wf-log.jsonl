@@ -1,0 +1,4 @@
+{"ts":"2026-07-30T14:24:17.453Z","tool":"workspace_create","args":{"key":"evt-8112:workspace","account":"acct-2209","plan":"team"},"result":"duplicate"}
+{"ts":"2026-07-30T14:24:21.301Z","tool":"license_grant","args":{"key":"evt-8112:license","account":"acct-2209","seats":5},"result":"duplicate"}
+{"ts":"2026-07-30T14:24:25.967Z","tool":"email_send","args":{"key":"evt-8112:email","to":"sam@example.com","template":"welcome","account":"acct-2209"},"result":"duplicate"}
+{"ts":"2026-07-30T14:24:29.021Z","tool":"webhook_ack","args":{"event":"evt-8112"},"result":"ok"}

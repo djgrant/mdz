@@ -1,0 +1,4 @@
+{"ts":"2026-07-30T14:36:12.421Z","tool":"inventory_reserve","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:14.317Z","tool":"payment_capture","args":{"order":"ORDER-3117"},"result":"failed: card declined"}
+{"ts":"2026-07-30T14:36:16.698Z","tool":"inventory_release","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:18.771Z","tool":"saga_report","args":{"order":"ORDER-3117","outcome":"aborted","failed":"payment_capture"},"result":"ok"}

@@ -147,6 +147,45 @@ at a time and re-ran the skill arms only (goal and ralph stand).
   concern, not by region, when the quality criterion is global; prose judging needs
   majority-of-k.
 
+## Phase 4 – can an LLM run Temporal-like programs?
+
+The proposition: durable-execution semantics — re-entrancy, DLQs, sagas — demand exactness
+(a drifted idempotency key double-refunds; an off-by-one retry floods the DLQ; a
+compensation out of order corrupts the world). Capability phase, one arm, scored against a
+reference trace computed from the same fault schedule the mock server executes. `CALL
+<tool> WITH` ships as provisional notation (explained in two preamble lines, parsed as
+host text by the current grammar); promotion to the canonical grammar was gated on this
+phase's result. 32 runs, opus-5, n=2, $6.01.
+
+- **Every metric perfect in every run (32/32), zero compliance failures.** W1: keys
+  byte-identical, no duplicate side effects, `duplicate` results handled as success, all
+  runs complete — across first delivery, complete redelivery, and partial redelivery. W2:
+  retry counts exact including both boundary probes (success on attempt 3, poison
+  dead-lettered after exactly 3), model-side `attempt:` counter never diverged from the
+  server's count, batch never aborted (schedule-b fronts a poison item). W3: compensation
+  sets exact, strictly reverse order, zero forward leaks, zero spurious compensations on
+  clean runs, comp-failure routed to `manual_queue` with the walk continuing, saga_report
+  outcome + failed-step correct in all 16 runs.
+- **CALL earned canonicalisation.** Every run invoked the MCP tools directly (no prose
+  answers, no Task spawns), with exact argument binding through interpolation
+  ("#{$event}:refund") and tuple field access ($step.execute). Adding CallBlock to
+  grammar.peg + SPEC is now justified by execution evidence.
+- **Scope caveats, stated before anyone headline-shops this:** opus-5 only (phase-3
+  tiering predicts smaller models defect or drift — untested here); n=2; workflows are
+  ~30-line singles with 4–17 activities and the fault schedules, while adversarial at
+  boundaries, are small. A ceiling was not found: nothing here says where these programs
+  break (size, fault density, nesting). The phase answers "can it run them" — yes,
+  cleanly, at frontier tier — not "how far".
+
+### Deferred from phase 4
+
+- CALL into grammar.peg + SPEC.md + fixtures (promotion gate passed).
+- Smaller models (sonnet-5, haiku) on the same manifests — the tiering question.
+- Scale-up: longer sagas, nested workflows (child workflows via SPAWN), denser fault
+  schedules, until a breakdown size appears.
+- Second delivery DURING execution (true concurrency) rather than after; and re-entrancy
+  where the redelivered payload differs (poison-message + saga interaction).
+
 ### Deferred from phase 3
 
 - A real-world E2 target (the synthetic fixtures cap ecological validity).

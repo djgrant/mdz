@@ -1,0 +1,4 @@
+{"ts":"2026-07-30T14:30:53.727Z","tool":"flight_book","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:30:55.818Z","tool":"hotel_reserve","args":{"booking":"TRIP-88"},"result":"failed: no availability"}
+{"ts":"2026-07-30T14:30:58.562Z","tool":"flight_cancel","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:31:01.121Z","tool":"saga_report","args":{"booking":"TRIP-88","outcome":"aborted","failed":"hotel_reserve"},"result":"ok"}

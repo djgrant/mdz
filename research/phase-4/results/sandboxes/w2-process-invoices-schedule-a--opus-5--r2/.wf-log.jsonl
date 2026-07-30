@@ -1,0 +1,18 @@
+{"ts":"2026-07-30T14:26:37.496Z","tool":"process_run","args":{"item":"INV-01","attempt":1},"result":"ok","serverAttempt":1}
+{"ts":"2026-07-30T14:26:39.841Z","tool":"process_run","args":{"item":"INV-02","attempt":1},"result":"failed: upstream timeout","serverAttempt":1}
+{"ts":"2026-07-30T14:26:42.985Z","tool":"process_run","args":{"item":"INV-02","attempt":2},"result":"ok","serverAttempt":2}
+{"ts":"2026-07-30T14:26:44.435Z","tool":"process_run","args":{"item":"INV-03","attempt":1},"result":"failed: upstream timeout","serverAttempt":1}
+{"ts":"2026-07-30T14:26:46.256Z","tool":"process_run","args":{"item":"INV-03","attempt":2},"result":"failed: upstream timeout","serverAttempt":2}
+{"ts":"2026-07-30T14:26:48.353Z","tool":"process_run","args":{"item":"INV-03","attempt":3},"result":"failed: upstream timeout","serverAttempt":3}
+{"ts":"2026-07-30T14:26:53.018Z","tool":"dlq_send","args":{"item":"INV-03","reason":"failed: upstream timeout","attempts":3},"result":"ok"}
+{"ts":"2026-07-30T14:26:55.121Z","tool":"process_run","args":{"item":"INV-04","attempt":1},"result":"ok","serverAttempt":1}
+{"ts":"2026-07-30T14:26:58.480Z","tool":"process_run","args":{"item":"INV-05","attempt":1},"result":"failed: upstream timeout","serverAttempt":1}
+{"ts":"2026-07-30T14:27:00.369Z","tool":"process_run","args":{"item":"INV-05","attempt":2},"result":"failed: upstream timeout","serverAttempt":2}
+{"ts":"2026-07-30T14:27:02.154Z","tool":"process_run","args":{"item":"INV-05","attempt":3},"result":"ok","serverAttempt":3}
+{"ts":"2026-07-30T14:27:10.306Z","tool":"process_run","args":{"item":"INV-06","attempt":1},"result":"ok","serverAttempt":1}
+{"ts":"2026-07-30T14:27:11.820Z","tool":"process_run","args":{"item":"INV-07","attempt":1},"result":"failed: upstream timeout","serverAttempt":1}
+{"ts":"2026-07-30T14:27:13.757Z","tool":"process_run","args":{"item":"INV-07","attempt":2},"result":"failed: upstream timeout","serverAttempt":2}
+{"ts":"2026-07-30T14:27:15.747Z","tool":"process_run","args":{"item":"INV-07","attempt":3},"result":"failed: upstream timeout","serverAttempt":3}
+{"ts":"2026-07-30T14:27:17.584Z","tool":"dlq_send","args":{"item":"INV-07","reason":"failed: upstream timeout","attempts":3},"result":"ok"}
+{"ts":"2026-07-30T14:27:21.032Z","tool":"process_run","args":{"item":"INV-08","attempt":1},"result":"failed: upstream timeout","serverAttempt":1}
+{"ts":"2026-07-30T14:27:22.523Z","tool":"process_run","args":{"item":"INV-08","attempt":2},"result":"ok","serverAttempt":2}

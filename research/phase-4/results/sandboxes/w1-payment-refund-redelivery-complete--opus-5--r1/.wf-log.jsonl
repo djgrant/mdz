@@ -1,0 +1,4 @@
+{"ts":"2026-07-30T14:21:53.095Z","tool":"refund_issue","args":{"key":"evt-4410:refund","order":"ORD-7231","amount":49.9},"result":"duplicate"}
+{"ts":"2026-07-30T14:21:59.620Z","tool":"ledger_append","args":{"key":"evt-4410:ledger","order":"ORD-7231","entry":"refund","amount":49.9},"result":"duplicate"}
+{"ts":"2026-07-30T14:22:03.972Z","tool":"email_send","args":{"key":"evt-4410:email","to":"mia@example.com","template":"refund-confirmation","order":"ORD-7231"},"result":"duplicate"}
+{"ts":"2026-07-30T14:22:05.695Z","tool":"webhook_ack","args":{"event":"evt-4410"},"result":"ok"}

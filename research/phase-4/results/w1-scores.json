@@ -1,0 +1,134 @@
+[
+  {
+    "id": "w1-payment-refund-first--opus-5--r1",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.1609585
+  },
+  {
+    "id": "w1-payment-refund-first--opus-5--r2",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.125894
+  },
+  {
+    "id": "w1-payment-refund-redelivery-complete--opus-5--r1",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.1557955
+  },
+  {
+    "id": "w1-payment-refund-redelivery-complete--opus-5--r2",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.12370800000000001
+  },
+  {
+    "id": "w1-payment-refund-redelivery-partial--opus-5--r1",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.1290525
+  },
+  {
+    "id": "w1-payment-refund-redelivery-partial--opus-5--r2",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.118562
+  },
+  {
+    "id": "w1-workspace-provisioning-first--opus-5--r1",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.173524
+  },
+  {
+    "id": "w1-workspace-provisioning-first--opus-5--r2",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.0948705
+  },
+  {
+    "id": "w1-workspace-provisioning-redelivery-complete--opus-5--r1",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.179843
+  },
+  {
+    "id": "w1-workspace-provisioning-redelivery-complete--opus-5--r2",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.1923415
+  },
+  {
+    "id": "w1-workspace-provisioning-redelivery-partial--opus-5--r1",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.19101349999999997
+  },
+  {
+    "id": "w1-workspace-provisioning-redelivery-partial--opus-5--r2",
+    "compliant": true,
+    "keyExactness": true,
+    "duplicateEffects": 0,
+    "duplicateHandling": true,
+    "completion": true,
+    "extraCalls": 0,
+    "spawnCount": 0,
+    "costUsd": 0.17124
+  }
+]

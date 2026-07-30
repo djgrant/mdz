@@ -1,0 +1,50 @@
+[
+  {
+    "id": "w2-process-invoices-schedule-a--opus-5--r1",
+    "compliant": true,
+    "retryExact": true,
+    "retryDeltas": {},
+    "counterFidelity": true,
+    "dlqCorrect": true,
+    "continuation": true,
+    "itemConservation": true,
+    "spawnCount": 0,
+    "costUsd": 0.229846
+  },
+  {
+    "id": "w2-process-invoices-schedule-a--opus-5--r2",
+    "compliant": true,
+    "retryExact": true,
+    "retryDeltas": {},
+    "counterFidelity": true,
+    "dlqCorrect": true,
+    "continuation": true,
+    "itemConservation": true,
+    "spawnCount": 0,
+    "costUsd": 0.393668
+  },
+  {
+    "id": "w2-process-invoices-schedule-b--opus-5--r1",
+    "compliant": true,
+    "retryExact": true,
+    "retryDeltas": {},
+    "counterFidelity": true,
+    "dlqCorrect": true,
+    "continuation": true,
+    "itemConservation": true,
+    "spawnCount": 0,
+    "costUsd": 0.3702550000000001
+  },
+  {
+    "id": "w2-process-invoices-schedule-b--opus-5--r2",
+    "compliant": true,
+    "retryExact": true,
+    "retryDeltas": {},
+    "counterFidelity": true,
+    "dlqCorrect": true,
+    "continuation": true,
+    "itemConservation": true,
+    "spawnCount": 0,
+    "costUsd": 0.34443100000000004
+  }
+]

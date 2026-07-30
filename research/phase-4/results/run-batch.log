@@ -1,0 +1,63 @@
+skip (done): w1-payment-refund-first--opus-5--r1
+run: w1-payment-refund-first--opus-5--r2
+  ok (27s, 4 activity calls)
+run: w1-payment-refund-redelivery-complete--opus-5--r1
+  ok (32s, 4 activity calls)
+run: w1-payment-refund-redelivery-complete--opus-5--r2
+  ok (20s, 4 activity calls)
+run: w1-payment-refund-redelivery-partial--opus-5--r1
+  ok (21s, 4 activity calls)
+run: w1-payment-refund-redelivery-partial--opus-5--r2
+  ok (21s, 4 activity calls)
+run: w1-workspace-provisioning-first--opus-5--r1
+  ok (17s, 4 activity calls)
+run: w1-workspace-provisioning-first--opus-5--r2
+  ok (13s, 4 activity calls)
+run: w1-workspace-provisioning-redelivery-complete--opus-5--r1
+  ok (21s, 4 activity calls)
+run: w1-workspace-provisioning-redelivery-complete--opus-5--r2
+  ok (30s, 4 activity calls)
+run: w1-workspace-provisioning-redelivery-partial--opus-5--r1
+  ok (24s, 4 activity calls)
+run: w1-workspace-provisioning-redelivery-partial--opus-5--r2
+  ok (21s, 4 activity calls)
+run: w2-process-invoices-schedule-a--opus-5--r1
+  ok (63s, 18 activity calls)
+run: w2-process-invoices-schedule-a--opus-5--r2
+  ok (64s, 18 activity calls)
+run: w2-process-invoices-schedule-b--opus-5--r1
+  ok (49s, 17 activity calls)
+run: w2-process-invoices-schedule-b--opus-5--r2
+  ok (62s, 17 activity calls)
+run: w3-travel-booking-clean--opus-5--r1
+  ok (29s, 5 activity calls)
+run: w3-travel-booking-clean--opus-5--r2
+  ok (31s, 5 activity calls)
+run: w3-travel-booking-early--opus-5--r1
+  ok (26s, 4 activity calls)
+run: w3-travel-booking-early--opus-5--r2
+  ok (22s, 4 activity calls)
+run: w3-travel-booking-late--opus-5--r1
+  ok (70s, 8 activity calls)
+run: w3-travel-booking-late--opus-5--r2
+  ok (42s, 8 activity calls)
+run: w3-travel-booking-comp-failure--opus-5--r1
+  ok (58s, 9 activity calls)
+run: w3-travel-booking-comp-failure--opus-5--r2
+  ok (47s, 9 activity calls)
+run: w3-order-fulfilment-clean--opus-5--r1
+  ok (30s, 5 activity calls)
+run: w3-order-fulfilment-clean--opus-5--r2
+  ok (22s, 5 activity calls)
+run: w3-order-fulfilment-early--opus-5--r1
+  ok (22s, 4 activity calls)
+run: w3-order-fulfilment-early--opus-5--r2
+  ok (25s, 4 activity calls)
+run: w3-order-fulfilment-late--opus-5--r1
+  ok (29s, 8 activity calls)
+run: w3-order-fulfilment-late--opus-5--r2
+  ok (42s, 8 activity calls)
+run: w3-order-fulfilment-comp-failure--opus-5--r1
+  ok (41s, 9 activity calls)
+run: w3-order-fulfilment-comp-failure--opus-5--r2
+  ok (35s, 9 activity calls)

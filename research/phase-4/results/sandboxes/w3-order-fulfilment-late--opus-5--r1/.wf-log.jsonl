@@ -1,0 +1,8 @@
+{"ts":"2026-07-30T14:36:27.931Z","tool":"inventory_reserve","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:30.075Z","tool":"payment_capture","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:31.448Z","tool":"shipment_create","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:33.663Z","tool":"invoice_issue","args":{"order":"ORDER-3117"},"result":"failed: ledger locked"}
+{"ts":"2026-07-30T14:36:37.320Z","tool":"shipment_cancel","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:41.848Z","tool":"payment_refund","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:43.337Z","tool":"inventory_release","args":{"order":"ORDER-3117"},"result":"ok"}
+{"ts":"2026-07-30T14:36:45.439Z","tool":"saga_report","args":{"order":"ORDER-3117","outcome":"aborted","failed":"invoice_issue"},"result":"ok"}

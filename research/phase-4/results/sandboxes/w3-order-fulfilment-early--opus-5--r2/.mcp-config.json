@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "workflow": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "/Users/coder/Repos/research/mdz/research/phase-4/src/harness/mcp-workflow-server.ts"
+      ],
+      "env": {
+        "WF_LOG": "/var/folders/t8/bhx1lqx977df536xx99b4f480000gp/T/mdz-p4-Bg37Wz/.wf-log.jsonl",
+        "WF_CONFIG": "/Users/coder/Repos/research/mdz/research/phase-4/programs/w3/order-fulfilment/config-early.json"
+      }
+    }
+  }
+}

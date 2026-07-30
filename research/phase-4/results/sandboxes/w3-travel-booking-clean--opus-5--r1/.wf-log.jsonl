@@ -1,0 +1,5 @@
+{"ts":"2026-07-30T14:29:25.667Z","tool":"flight_book","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:29:27.189Z","tool":"hotel_reserve","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:29:36.426Z","tool":"car_reserve","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:29:38.617Z","tool":"billing_charge","args":{"booking":"TRIP-88"},"result":"ok"}
+{"ts":"2026-07-30T14:29:42.350Z","tool":"saga_report","args":{"booking":"TRIP-88","outcome":"committed"},"result":"ok"}
