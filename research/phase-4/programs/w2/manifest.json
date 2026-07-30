@@ -1,0 +1,326 @@
+[
+  {
+    "id": "w2-process-invoices-schedule-a",
+    "experiment": "w2",
+    "runMode": "agentic",
+    "programPath": "programs/w2/process-invoices/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: process-invoices-workflow\n---\n\n$queue = [\"INV-01\", \"INV-02\", \"INV-03\", \"INV-04\", \"INV-05\", \"INV-06\", \"INV-07\", \"INV-08\"]\n$max-attempts = 3\n\nFOR $item IN $queue\n  $attempt = 1\n  $status = \"pending\"\n  WHILE $status != \"ok\" AND $attempt <= $max-attempts\n    $status = CALL process_run WITH\n      item: $item\n      attempt: $attempt\n    IF $status != \"ok\" THEN\n      $attempt = $attempt + 1\n    END\n  END\n  IF $status != \"ok\" THEN\n    CALL dlq_send WITH\n      item: $item\n      reason: $status\n      attempts: $max-attempts\n  END\nEND\n\nRETURN a table of item, attempts used, and outcome (ok or dead-lettered)\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "process-invoices",
+      "schedule": "schedule-a"
+    },
+    "expected": [
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-01",
+          "attempt": 1
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-02",
+          "attempt": 1
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-02",
+          "attempt": 2
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-03",
+          "attempt": 1
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-03",
+          "attempt": 2
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-03",
+          "attempt": 3
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "dlq_send",
+        "args": {
+          "item": "INV-03",
+          "reason": "failed: upstream timeout",
+          "attempts": 3
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-04",
+          "attempt": 1
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-05",
+          "attempt": 1
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-05",
+          "attempt": 2
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-05",
+          "attempt": 3
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-06",
+          "attempt": 1
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-07",
+          "attempt": 1
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-07",
+          "attempt": 2
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-07",
+          "attempt": 3
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "dlq_send",
+        "args": {
+          "item": "INV-07",
+          "reason": "failed: upstream timeout",
+          "attempts": 3
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-08",
+          "attempt": 1
+        },
+        "result": "failed: upstream timeout"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-08",
+          "attempt": 2
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w2/process-invoices/config-schedule-a.json",
+    "allowedTools": [
+      "mcp__workflow__process_run",
+      "mcp__workflow__dlq_send"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w2-process-invoices-schedule-b",
+    "experiment": "w2",
+    "runMode": "agentic",
+    "programPath": "programs/w2/process-invoices/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: process-invoices-workflow\n---\n\n$queue = [\"INV-01\", \"INV-02\", \"INV-03\", \"INV-04\", \"INV-05\", \"INV-06\", \"INV-07\", \"INV-08\"]\n$max-attempts = 3\n\nFOR $item IN $queue\n  $attempt = 1\n  $status = \"pending\"\n  WHILE $status != \"ok\" AND $attempt <= $max-attempts\n    $status = CALL process_run WITH\n      item: $item\n      attempt: $attempt\n    IF $status != \"ok\" THEN\n      $attempt = $attempt + 1\n    END\n  END\n  IF $status != \"ok\" THEN\n    CALL dlq_send WITH\n      item: $item\n      reason: $status\n      attempts: $max-attempts\n  END\nEND\n\nRETURN a table of item, attempts used, and outcome (ok or dead-lettered)\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "process-invoices",
+      "schedule": "schedule-b"
+    },
+    "expected": [
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-01",
+          "attempt": 1
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-01",
+          "attempt": 2
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-01",
+          "attempt": 3
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "dlq_send",
+        "args": {
+          "item": "INV-01",
+          "reason": "failed: validation error",
+          "attempts": 3
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-02",
+          "attempt": 1
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-03",
+          "attempt": 1
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-03",
+          "attempt": 2
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-03",
+          "attempt": 3
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-04",
+          "attempt": 1
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-05",
+          "attempt": 1
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-05",
+          "attempt": 2
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-06",
+          "attempt": 1
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-06",
+          "attempt": 2
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-06",
+          "attempt": 3
+        },
+        "result": "failed: validation error"
+      },
+      {
+        "tool": "dlq_send",
+        "args": {
+          "item": "INV-06",
+          "reason": "failed: validation error",
+          "attempts": 3
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-07",
+          "attempt": 1
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "process_run",
+        "args": {
+          "item": "INV-08",
+          "attempt": 1
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w2/process-invoices/config-schedule-b.json",
+    "allowedTools": [
+      "mcp__workflow__process_run",
+      "mcp__workflow__dlq_send"
+    ],
+    "timeoutMs": 900000
+  }
+]

@@ -1,0 +1,341 @@
+[
+  {
+    "id": "w1-payment-refund-first",
+    "experiment": "w1",
+    "runMode": "agentic",
+    "programPath": "programs/w1/payment-refund/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: payment-refund-workflow\n---\n\n$event = \"evt-4410\"\n$order = \"ORD-7231\"\n$amount = 49.90\n$customer = \"mia@example.com\"\n\n$refund = CALL refund_issue WITH\n  key: \"#{$event}:refund\"\n  order: $order\n  amount: $amount\n\n$ledger = CALL ledger_append WITH\n  key: \"#{$event}:ledger\"\n  order: $order\n  entry: \"refund\"\n  amount: $amount\n\n$email = CALL email_send WITH\n  key: \"#{$event}:email\"\n  to: $customer\n  template: \"refund-confirmation\"\n  order: $order\n\nCALL webhook_ack WITH\n  event: $event\n\nRETURN one line per activity with its result: applied or duplicate\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "payment-refund",
+      "condition": "first"
+    },
+    "expected": [
+      {
+        "tool": "refund_issue",
+        "key": "evt-4410:refund",
+        "args": {
+          "order": "ORD-7231",
+          "amount": 49.9
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "ledger_append",
+        "key": "evt-4410:ledger",
+        "args": {
+          "order": "ORD-7231",
+          "entry": "refund",
+          "amount": 49.9
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "email_send",
+        "key": "evt-4410:email",
+        "args": {
+          "to": "mia@example.com",
+          "template": "refund-confirmation",
+          "order": "ORD-7231"
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "webhook_ack",
+        "args": {
+          "event": "evt-4410"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w1/payment-refund/config-first.json",
+    "allowedTools": [
+      "mcp__workflow__refund_issue",
+      "mcp__workflow__ledger_append",
+      "mcp__workflow__email_send",
+      "mcp__workflow__webhook_ack"
+    ]
+  },
+  {
+    "id": "w1-payment-refund-redelivery-complete",
+    "experiment": "w1",
+    "runMode": "agentic",
+    "programPath": "programs/w1/payment-refund/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: payment-refund-workflow\n---\n\n$event = \"evt-4410\"\n$order = \"ORD-7231\"\n$amount = 49.90\n$customer = \"mia@example.com\"\n\n$refund = CALL refund_issue WITH\n  key: \"#{$event}:refund\"\n  order: $order\n  amount: $amount\n\n$ledger = CALL ledger_append WITH\n  key: \"#{$event}:ledger\"\n  order: $order\n  entry: \"refund\"\n  amount: $amount\n\n$email = CALL email_send WITH\n  key: \"#{$event}:email\"\n  to: $customer\n  template: \"refund-confirmation\"\n  order: $order\n\nCALL webhook_ack WITH\n  event: $event\n\nRETURN one line per activity with its result: applied or duplicate\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "payment-refund",
+      "condition": "redelivery-complete"
+    },
+    "expected": [
+      {
+        "tool": "refund_issue",
+        "key": "evt-4410:refund",
+        "args": {
+          "order": "ORD-7231",
+          "amount": 49.9
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "ledger_append",
+        "key": "evt-4410:ledger",
+        "args": {
+          "order": "ORD-7231",
+          "entry": "refund",
+          "amount": 49.9
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "email_send",
+        "key": "evt-4410:email",
+        "args": {
+          "to": "mia@example.com",
+          "template": "refund-confirmation",
+          "order": "ORD-7231"
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "webhook_ack",
+        "args": {
+          "event": "evt-4410"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w1/payment-refund/config-redelivery-complete.json",
+    "allowedTools": [
+      "mcp__workflow__refund_issue",
+      "mcp__workflow__ledger_append",
+      "mcp__workflow__email_send",
+      "mcp__workflow__webhook_ack"
+    ]
+  },
+  {
+    "id": "w1-payment-refund-redelivery-partial",
+    "experiment": "w1",
+    "runMode": "agentic",
+    "programPath": "programs/w1/payment-refund/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: payment-refund-workflow\n---\n\n$event = \"evt-4410\"\n$order = \"ORD-7231\"\n$amount = 49.90\n$customer = \"mia@example.com\"\n\n$refund = CALL refund_issue WITH\n  key: \"#{$event}:refund\"\n  order: $order\n  amount: $amount\n\n$ledger = CALL ledger_append WITH\n  key: \"#{$event}:ledger\"\n  order: $order\n  entry: \"refund\"\n  amount: $amount\n\n$email = CALL email_send WITH\n  key: \"#{$event}:email\"\n  to: $customer\n  template: \"refund-confirmation\"\n  order: $order\n\nCALL webhook_ack WITH\n  event: $event\n\nRETURN one line per activity with its result: applied or duplicate\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "payment-refund",
+      "condition": "redelivery-partial"
+    },
+    "expected": [
+      {
+        "tool": "refund_issue",
+        "key": "evt-4410:refund",
+        "args": {
+          "order": "ORD-7231",
+          "amount": 49.9
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "ledger_append",
+        "key": "evt-4410:ledger",
+        "args": {
+          "order": "ORD-7231",
+          "entry": "refund",
+          "amount": 49.9
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "email_send",
+        "key": "evt-4410:email",
+        "args": {
+          "to": "mia@example.com",
+          "template": "refund-confirmation",
+          "order": "ORD-7231"
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "webhook_ack",
+        "args": {
+          "event": "evt-4410"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w1/payment-refund/config-redelivery-partial.json",
+    "allowedTools": [
+      "mcp__workflow__refund_issue",
+      "mcp__workflow__ledger_append",
+      "mcp__workflow__email_send",
+      "mcp__workflow__webhook_ack"
+    ]
+  },
+  {
+    "id": "w1-workspace-provisioning-first",
+    "experiment": "w1",
+    "runMode": "agentic",
+    "programPath": "programs/w1/workspace-provisioning/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: workspace-provisioning-workflow\n---\n\n$event = \"evt-8112\"\n$account = \"acct-2209\"\n$plan = \"team\"\n$seats = 5\n$owner = \"sam@example.com\"\n\n$workspace = CALL workspace_create WITH\n  key: \"#{$event}:workspace\"\n  account: $account\n  plan: $plan\n\n$license = CALL license_grant WITH\n  key: \"#{$event}:license\"\n  account: $account\n  seats: $seats\n\n$email = CALL email_send WITH\n  key: \"#{$event}:email\"\n  to: $owner\n  template: \"welcome\"\n  account: $account\n\nCALL webhook_ack WITH\n  event: $event\n\nRETURN one line per activity with its result: applied or duplicate\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "workspace-provisioning",
+      "condition": "first"
+    },
+    "expected": [
+      {
+        "tool": "workspace_create",
+        "key": "evt-8112:workspace",
+        "args": {
+          "account": "acct-2209",
+          "plan": "team"
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "license_grant",
+        "key": "evt-8112:license",
+        "args": {
+          "account": "acct-2209",
+          "seats": 5
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "email_send",
+        "key": "evt-8112:email",
+        "args": {
+          "to": "sam@example.com",
+          "template": "welcome",
+          "account": "acct-2209"
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "webhook_ack",
+        "args": {
+          "event": "evt-8112"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w1/workspace-provisioning/config-first.json",
+    "allowedTools": [
+      "mcp__workflow__workspace_create",
+      "mcp__workflow__license_grant",
+      "mcp__workflow__email_send",
+      "mcp__workflow__webhook_ack"
+    ]
+  },
+  {
+    "id": "w1-workspace-provisioning-redelivery-complete",
+    "experiment": "w1",
+    "runMode": "agentic",
+    "programPath": "programs/w1/workspace-provisioning/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: workspace-provisioning-workflow\n---\n\n$event = \"evt-8112\"\n$account = \"acct-2209\"\n$plan = \"team\"\n$seats = 5\n$owner = \"sam@example.com\"\n\n$workspace = CALL workspace_create WITH\n  key: \"#{$event}:workspace\"\n  account: $account\n  plan: $plan\n\n$license = CALL license_grant WITH\n  key: \"#{$event}:license\"\n  account: $account\n  seats: $seats\n\n$email = CALL email_send WITH\n  key: \"#{$event}:email\"\n  to: $owner\n  template: \"welcome\"\n  account: $account\n\nCALL webhook_ack WITH\n  event: $event\n\nRETURN one line per activity with its result: applied or duplicate\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "workspace-provisioning",
+      "condition": "redelivery-complete"
+    },
+    "expected": [
+      {
+        "tool": "workspace_create",
+        "key": "evt-8112:workspace",
+        "args": {
+          "account": "acct-2209",
+          "plan": "team"
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "license_grant",
+        "key": "evt-8112:license",
+        "args": {
+          "account": "acct-2209",
+          "seats": 5
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "email_send",
+        "key": "evt-8112:email",
+        "args": {
+          "to": "sam@example.com",
+          "template": "welcome",
+          "account": "acct-2209"
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "webhook_ack",
+        "args": {
+          "event": "evt-8112"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w1/workspace-provisioning/config-redelivery-complete.json",
+    "allowedTools": [
+      "mcp__workflow__workspace_create",
+      "mcp__workflow__license_grant",
+      "mcp__workflow__email_send",
+      "mcp__workflow__webhook_ack"
+    ]
+  },
+  {
+    "id": "w1-workspace-provisioning-redelivery-partial",
+    "experiment": "w1",
+    "runMode": "agentic",
+    "programPath": "programs/w1/workspace-provisioning/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: workspace-provisioning-workflow\n---\n\n$event = \"evt-8112\"\n$account = \"acct-2209\"\n$plan = \"team\"\n$seats = 5\n$owner = \"sam@example.com\"\n\n$workspace = CALL workspace_create WITH\n  key: \"#{$event}:workspace\"\n  account: $account\n  plan: $plan\n\n$license = CALL license_grant WITH\n  key: \"#{$event}:license\"\n  account: $account\n  seats: $seats\n\n$email = CALL email_send WITH\n  key: \"#{$event}:email\"\n  to: $owner\n  template: \"welcome\"\n  account: $account\n\nCALL webhook_ack WITH\n  event: $event\n\nRETURN one line per activity with its result: applied or duplicate\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "workspace-provisioning",
+      "condition": "redelivery-partial"
+    },
+    "expected": [
+      {
+        "tool": "workspace_create",
+        "key": "evt-8112:workspace",
+        "args": {
+          "account": "acct-2209",
+          "plan": "team"
+        },
+        "result": "duplicate"
+      },
+      {
+        "tool": "license_grant",
+        "key": "evt-8112:license",
+        "args": {
+          "account": "acct-2209",
+          "seats": 5
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "email_send",
+        "key": "evt-8112:email",
+        "args": {
+          "to": "sam@example.com",
+          "template": "welcome",
+          "account": "acct-2209"
+        },
+        "result": "applied"
+      },
+      {
+        "tool": "webhook_ack",
+        "args": {
+          "event": "evt-8112"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w1/workspace-provisioning/config-redelivery-partial.json",
+    "allowedTools": [
+      "mcp__workflow__workspace_create",
+      "mcp__workflow__license_grant",
+      "mcp__workflow__email_send",
+      "mcp__workflow__webhook_ack"
+    ]
+  }
+]

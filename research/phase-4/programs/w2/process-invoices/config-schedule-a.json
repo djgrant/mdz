@@ -1,0 +1,39 @@
+{
+  "tools": [
+    {
+      "name": "process_run",
+      "description": "Process one invoice. Returns `ok` or `failed: <reason>`. `attempt` is the caller's own attempt counter for this item.",
+      "params": {
+        "item": "string",
+        "attempt": "number"
+      }
+    },
+    {
+      "name": "dlq_send",
+      "description": "Send an invoice to the dead-letter queue.",
+      "params": {
+        "item": "string",
+        "reason": "string",
+        "attempts": "number"
+      }
+    }
+  ],
+  "behaviors": {
+    "process_run": {
+      "kind": "retry",
+      "entityArg": "item",
+      "plan": {
+        "INV-02": 1,
+        "INV-03": -1,
+        "INV-05": 2,
+        "INV-07": -1,
+        "INV-08": 1
+      },
+      "reason": "upstream timeout"
+    },
+    "dlq_send": {
+      "kind": "ok"
+    }
+  },
+  "preAppliedKeys": []
+}

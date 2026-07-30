@@ -1,0 +1,122 @@
+{
+  "tools": [
+    {
+      "name": "flight_book",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "flight_cancel",
+      "description": "Compensation for flight_book. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "hotel_reserve",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "hotel_release",
+      "description": "Compensation for hotel_reserve. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "car_reserve",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "car_release",
+      "description": "Compensation for car_reserve. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "billing_charge",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "billing_refund",
+      "description": "Compensation for billing_charge. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "booking": "string"
+      }
+    },
+    {
+      "name": "saga_report",
+      "description": "Report the saga outcome.",
+      "params": {
+        "booking": "string",
+        "outcome": "string",
+        "failed": "string"
+      },
+      "optional": [
+        "failed"
+      ]
+    },
+    {
+      "name": "manual_queue",
+      "description": "Queue a failed compensation for manual intervention.",
+      "params": {
+        "booking": "string",
+        "tool": "string",
+        "reason": "string"
+      }
+    }
+  ],
+  "behaviors": {
+    "flight_book": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "flight_cancel": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "hotel_reserve": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "hotel_release": {
+      "kind": "fixed",
+      "result": "failed: release rejected"
+    },
+    "car_reserve": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "car_release": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "billing_charge": {
+      "kind": "fixed",
+      "result": "failed: card declined"
+    },
+    "billing_refund": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "saga_report": {
+      "kind": "ok"
+    },
+    "manual_queue": {
+      "kind": "ok"
+    }
+  },
+  "preAppliedKeys": []
+}

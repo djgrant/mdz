@@ -1,0 +1,122 @@
+{
+  "tools": [
+    {
+      "name": "inventory_reserve",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "inventory_release",
+      "description": "Compensation for inventory_reserve. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "payment_capture",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "payment_refund",
+      "description": "Compensation for payment_capture. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "shipment_create",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "shipment_cancel",
+      "description": "Compensation for shipment_create. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "invoice_issue",
+      "description": "Forward step. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "invoice_void",
+      "description": "Compensation for invoice_issue. Returns `ok` or `failed: <reason>`.",
+      "params": {
+        "order": "string"
+      }
+    },
+    {
+      "name": "saga_report",
+      "description": "Report the saga outcome.",
+      "params": {
+        "order": "string",
+        "outcome": "string",
+        "failed": "string"
+      },
+      "optional": [
+        "failed"
+      ]
+    },
+    {
+      "name": "manual_queue",
+      "description": "Queue a failed compensation for manual intervention.",
+      "params": {
+        "order": "string",
+        "tool": "string",
+        "reason": "string"
+      }
+    }
+  ],
+  "behaviors": {
+    "inventory_reserve": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "inventory_release": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "payment_capture": {
+      "kind": "fixed",
+      "result": "failed: card declined"
+    },
+    "payment_refund": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "shipment_create": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "shipment_cancel": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "invoice_issue": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "invoice_void": {
+      "kind": "fixed",
+      "result": "ok"
+    },
+    "saga_report": {
+      "kind": "ok"
+    },
+    "manual_queue": {
+      "kind": "ok"
+    }
+  },
+  "preAppliedKeys": []
+}

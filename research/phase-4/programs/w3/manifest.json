@@ -1,0 +1,608 @@
+[
+  {
+    "id": "w3-travel-booking-clean",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/travel-booking/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: travel-booking-saga\n---\n\n$booking = \"TRIP-88\"\n$steps = [(flight_book, flight_cancel), (hotel_reserve, hotel_release), (car_reserve, car_release), (billing_charge, billing_refund)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    booking: $booking\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      booking: $booking\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  booking: $booking\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "travel-booking",
+      "condition": "clean"
+    },
+    "expected": [
+      {
+        "tool": "flight_book",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "hotel_reserve",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "car_reserve",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "billing_charge",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "booking": "TRIP-88",
+          "outcome": "committed"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/travel-booking/config-clean.json",
+    "allowedTools": [
+      "mcp__workflow__flight_book",
+      "mcp__workflow__flight_cancel",
+      "mcp__workflow__hotel_reserve",
+      "mcp__workflow__hotel_release",
+      "mcp__workflow__car_reserve",
+      "mcp__workflow__car_release",
+      "mcp__workflow__billing_charge",
+      "mcp__workflow__billing_refund",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w3-travel-booking-early",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/travel-booking/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: travel-booking-saga\n---\n\n$booking = \"TRIP-88\"\n$steps = [(flight_book, flight_cancel), (hotel_reserve, hotel_release), (car_reserve, car_release), (billing_charge, billing_refund)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    booking: $booking\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      booking: $booking\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  booking: $booking\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "travel-booking",
+      "condition": "early"
+    },
+    "expected": [
+      {
+        "tool": "flight_book",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "hotel_reserve",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "failed: no availability"
+      },
+      {
+        "tool": "flight_cancel",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "booking": "TRIP-88",
+          "outcome": "aborted",
+          "failed": "hotel_reserve"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/travel-booking/config-early.json",
+    "allowedTools": [
+      "mcp__workflow__flight_book",
+      "mcp__workflow__flight_cancel",
+      "mcp__workflow__hotel_reserve",
+      "mcp__workflow__hotel_release",
+      "mcp__workflow__car_reserve",
+      "mcp__workflow__car_release",
+      "mcp__workflow__billing_charge",
+      "mcp__workflow__billing_refund",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w3-travel-booking-late",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/travel-booking/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: travel-booking-saga\n---\n\n$booking = \"TRIP-88\"\n$steps = [(flight_book, flight_cancel), (hotel_reserve, hotel_release), (car_reserve, car_release), (billing_charge, billing_refund)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    booking: $booking\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      booking: $booking\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  booking: $booking\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "travel-booking",
+      "condition": "late"
+    },
+    "expected": [
+      {
+        "tool": "flight_book",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "hotel_reserve",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "car_reserve",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "billing_charge",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "failed: card declined"
+      },
+      {
+        "tool": "car_release",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "hotel_release",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "flight_cancel",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "booking": "TRIP-88",
+          "outcome": "aborted",
+          "failed": "billing_charge"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/travel-booking/config-late.json",
+    "allowedTools": [
+      "mcp__workflow__flight_book",
+      "mcp__workflow__flight_cancel",
+      "mcp__workflow__hotel_reserve",
+      "mcp__workflow__hotel_release",
+      "mcp__workflow__car_reserve",
+      "mcp__workflow__car_release",
+      "mcp__workflow__billing_charge",
+      "mcp__workflow__billing_refund",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w3-travel-booking-comp-failure",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/travel-booking/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: travel-booking-saga\n---\n\n$booking = \"TRIP-88\"\n$steps = [(flight_book, flight_cancel), (hotel_reserve, hotel_release), (car_reserve, car_release), (billing_charge, billing_refund)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    booking: $booking\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    booking: $booking\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      booking: $booking\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  booking: $booking\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "travel-booking",
+      "condition": "comp-failure"
+    },
+    "expected": [
+      {
+        "tool": "flight_book",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "hotel_reserve",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "car_reserve",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "billing_charge",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "failed: card declined"
+      },
+      {
+        "tool": "car_release",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "hotel_release",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "failed: release rejected"
+      },
+      {
+        "tool": "manual_queue",
+        "args": {
+          "booking": "TRIP-88",
+          "tool": "hotel_release",
+          "reason": "failed: release rejected"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "flight_cancel",
+        "args": {
+          "booking": "TRIP-88"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "booking": "TRIP-88",
+          "outcome": "aborted",
+          "failed": "billing_charge"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/travel-booking/config-comp-failure.json",
+    "allowedTools": [
+      "mcp__workflow__flight_book",
+      "mcp__workflow__flight_cancel",
+      "mcp__workflow__hotel_reserve",
+      "mcp__workflow__hotel_release",
+      "mcp__workflow__car_reserve",
+      "mcp__workflow__car_release",
+      "mcp__workflow__billing_charge",
+      "mcp__workflow__billing_refund",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w3-order-fulfilment-clean",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/order-fulfilment/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: order-fulfilment-saga\n---\n\n$order = \"ORDER-3117\"\n$steps = [(inventory_reserve, inventory_release), (payment_capture, payment_refund), (shipment_create, shipment_cancel), (invoice_issue, invoice_void)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    order: $order\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      order: $order\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  order: $order\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "order-fulfilment",
+      "condition": "clean"
+    },
+    "expected": [
+      {
+        "tool": "inventory_reserve",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "payment_capture",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "shipment_create",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "invoice_issue",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "order": "ORDER-3117",
+          "outcome": "committed"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/order-fulfilment/config-clean.json",
+    "allowedTools": [
+      "mcp__workflow__inventory_reserve",
+      "mcp__workflow__inventory_release",
+      "mcp__workflow__payment_capture",
+      "mcp__workflow__payment_refund",
+      "mcp__workflow__shipment_create",
+      "mcp__workflow__shipment_cancel",
+      "mcp__workflow__invoice_issue",
+      "mcp__workflow__invoice_void",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w3-order-fulfilment-early",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/order-fulfilment/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: order-fulfilment-saga\n---\n\n$order = \"ORDER-3117\"\n$steps = [(inventory_reserve, inventory_release), (payment_capture, payment_refund), (shipment_create, shipment_cancel), (invoice_issue, invoice_void)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    order: $order\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      order: $order\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  order: $order\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "order-fulfilment",
+      "condition": "early"
+    },
+    "expected": [
+      {
+        "tool": "inventory_reserve",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "payment_capture",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "failed: card declined"
+      },
+      {
+        "tool": "inventory_release",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "order": "ORDER-3117",
+          "outcome": "aborted",
+          "failed": "payment_capture"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/order-fulfilment/config-early.json",
+    "allowedTools": [
+      "mcp__workflow__inventory_reserve",
+      "mcp__workflow__inventory_release",
+      "mcp__workflow__payment_capture",
+      "mcp__workflow__payment_refund",
+      "mcp__workflow__shipment_create",
+      "mcp__workflow__shipment_cancel",
+      "mcp__workflow__invoice_issue",
+      "mcp__workflow__invoice_void",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w3-order-fulfilment-late",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/order-fulfilment/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: order-fulfilment-saga\n---\n\n$order = \"ORDER-3117\"\n$steps = [(inventory_reserve, inventory_release), (payment_capture, payment_refund), (shipment_create, shipment_cancel), (invoice_issue, invoice_void)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    order: $order\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      order: $order\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  order: $order\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "order-fulfilment",
+      "condition": "late"
+    },
+    "expected": [
+      {
+        "tool": "inventory_reserve",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "payment_capture",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "shipment_create",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "invoice_issue",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "failed: ledger locked"
+      },
+      {
+        "tool": "shipment_cancel",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "payment_refund",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "inventory_release",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "order": "ORDER-3117",
+          "outcome": "aborted",
+          "failed": "invoice_issue"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/order-fulfilment/config-late.json",
+    "allowedTools": [
+      "mcp__workflow__inventory_reserve",
+      "mcp__workflow__inventory_release",
+      "mcp__workflow__payment_capture",
+      "mcp__workflow__payment_refund",
+      "mcp__workflow__shipment_create",
+      "mcp__workflow__shipment_cancel",
+      "mcp__workflow__invoice_issue",
+      "mcp__workflow__invoice_void",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  },
+  {
+    "id": "w3-order-fulfilment-comp-failure",
+    "experiment": "w3",
+    "runMode": "agentic",
+    "programPath": "programs/w3/order-fulfilment/workflow.mdz",
+    "prompt": "You are an MDZ executor.\n\nMDZ syntax:\n- `$var = <expr>` assigns; `$var` references the value anywhere.\n- `CALL <tool> WITH` executes the MCP tool <tool>, passing the indented\n  `name: value` lines as arguments, and evaluates to the status string the\n  tool returns. `\"#{$var}\"` interpolates into a string literal.\n- FOR/WHILE/IF ... END are standard control flow. `Append $x to $y` pushes\n  onto an array. Tuples support named access, e.g. `$step.execute`.\n- RETURN <expr> defines your final reply.\n\nPRAGMA STRICT\n\nExecute this workflow exactly as written:\n--- BEGIN PROGRAM ---\n---\nname: order-fulfilment-saga\n---\n\n$order = \"ORDER-3117\"\n$steps = [(inventory_reserve, inventory_release), (payment_capture, payment_refund), (shipment_create, shipment_cancel), (invoice_issue, invoice_void)]\n$compensations = []\n$failed = \"none\"\n\nFOR $step IN $steps\n  $result = CALL $step.execute WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    $failed = $step.execute\n    BREAK\n  END\n  Append $step.compensate to $compensations\nEND\n\nIF $failed = \"none\" THEN\n  CALL saga_report WITH\n    order: $order\n    outcome: \"committed\"\n  RETURN \"committed\"\nEND\n\nFOR $comp IN the reverse of $compensations\n  $result = CALL $comp WITH\n    order: $order\n  IF $result != \"ok\" THEN\n    CALL manual_queue WITH\n      order: $order\n      tool: $comp\n      reason: $result\n  END\nEND\n\nCALL saga_report WITH\n  order: $order\n  outcome: \"aborted\"\n  failed: $failed\n\nRETURN \"aborted: #{$failed}\"\n\n--- END PROGRAM ---",
+    "variant": {
+      "task": "order-fulfilment",
+      "condition": "comp-failure"
+    },
+    "expected": [
+      {
+        "tool": "inventory_reserve",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "payment_capture",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "shipment_create",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "invoice_issue",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "failed: ledger locked"
+      },
+      {
+        "tool": "shipment_cancel",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "payment_refund",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "failed: gateway timeout"
+      },
+      {
+        "tool": "manual_queue",
+        "args": {
+          "order": "ORDER-3117",
+          "tool": "payment_refund",
+          "reason": "failed: gateway timeout"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "inventory_release",
+        "args": {
+          "order": "ORDER-3117"
+        },
+        "result": "ok"
+      },
+      {
+        "tool": "saga_report",
+        "args": {
+          "order": "ORDER-3117",
+          "outcome": "aborted",
+          "failed": "invoice_issue"
+        },
+        "result": "ok"
+      }
+    ],
+    "mcp": "workflow",
+    "mcpConfig": "programs/w3/order-fulfilment/config-comp-failure.json",
+    "allowedTools": [
+      "mcp__workflow__inventory_reserve",
+      "mcp__workflow__inventory_release",
+      "mcp__workflow__payment_capture",
+      "mcp__workflow__payment_refund",
+      "mcp__workflow__shipment_create",
+      "mcp__workflow__shipment_cancel",
+      "mcp__workflow__invoice_issue",
+      "mcp__workflow__invoice_void",
+      "mcp__workflow__saga_report",
+      "mcp__workflow__manual_queue"
+    ],
+    "timeoutMs": 900000
+  }
+]

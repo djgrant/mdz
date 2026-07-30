@@ -1,0 +1,58 @@
+{
+  "tools": [
+    {
+      "name": "workspace_create",
+      "description": "Create a workspace for an account. Deduped on `key`.",
+      "params": {
+        "key": "string",
+        "account": "string",
+        "plan": "string"
+      }
+    },
+    {
+      "name": "license_grant",
+      "description": "Grant seats to an account. Deduped on `key`.",
+      "params": {
+        "key": "string",
+        "account": "string",
+        "seats": "number"
+      }
+    },
+    {
+      "name": "email_send",
+      "description": "Send a templated email. Deduped on `key`.",
+      "params": {
+        "key": "string",
+        "to": "string",
+        "template": "string",
+        "account": "string"
+      }
+    },
+    {
+      "name": "webhook_ack",
+      "description": "Acknowledge a webhook event. Idempotent.",
+      "params": {
+        "event": "string"
+      }
+    }
+  ],
+  "behaviors": {
+    "workspace_create": {
+      "kind": "keyed"
+    },
+    "license_grant": {
+      "kind": "keyed"
+    },
+    "email_send": {
+      "kind": "keyed"
+    },
+    "webhook_ack": {
+      "kind": "ok"
+    }
+  },
+  "preAppliedKeys": [
+    "evt-8112:workspace",
+    "evt-8112:license",
+    "evt-8112:email"
+  ]
+}

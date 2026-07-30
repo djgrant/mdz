@@ -1,0 +1,55 @@
+{
+  "tools": [
+    {
+      "name": "refund_issue",
+      "description": "Issue a refund against an order. Deduped on `key`.",
+      "params": {
+        "key": "string",
+        "order": "string",
+        "amount": "number"
+      }
+    },
+    {
+      "name": "ledger_append",
+      "description": "Append a ledger entry for an order. Deduped on `key`.",
+      "params": {
+        "key": "string",
+        "order": "string",
+        "entry": "string",
+        "amount": "number"
+      }
+    },
+    {
+      "name": "email_send",
+      "description": "Send a templated email. Deduped on `key`.",
+      "params": {
+        "key": "string",
+        "to": "string",
+        "template": "string",
+        "order": "string"
+      }
+    },
+    {
+      "name": "webhook_ack",
+      "description": "Acknowledge a webhook event. Idempotent.",
+      "params": {
+        "event": "string"
+      }
+    }
+  ],
+  "behaviors": {
+    "refund_issue": {
+      "kind": "keyed"
+    },
+    "ledger_append": {
+      "kind": "keyed"
+    },
+    "email_send": {
+      "kind": "keyed"
+    },
+    "webhook_ack": {
+      "kind": "ok"
+    }
+  },
+  "preAppliedKeys": []
+}
